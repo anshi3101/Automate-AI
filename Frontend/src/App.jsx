@@ -5,6 +5,9 @@ import Home from './pages/Home.jsx'
 import { me } from './features/auth.js'
 import { useDispatch, useSelector } from 'react-redux'
 import { setUserData } from './redux/userSlice.js'
+import Agents from './pages/Agents.jsx'
+import CreateAgent from './pages/CreateAgent.jsx'
+import Integration from './pages/integration.jsx'
 
 function App() {
   const dispatch = useDispatch()
@@ -30,10 +33,14 @@ function App() {
   if (loading) return null // Ya koi simple loader/spinner dikha sakti hain
 
   return (
+
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={userData ? <Home/> : <Navigate to="/" />} />
-        <Route path="/login" element={!userData ? <Login/> : <Navigate to="/" />} />
+        <Route path="/" element={userData ? <Home /> : <Navigate to="/login" />} />
+        <Route path="/login" element={!userData ? <Login /> : <Navigate to="/" />} />
+        <Route path="/agents" element={userData ? <Agents /> : <Navigate to="/login" />} />
+        <Route path="/agents/new" element={userData ? <CreateAgent /> : <Navigate to="/login" />} />
+        <Route path="/integrations" element={userData ? <Integration /> : <Navigate to="/login" />} />
       </Routes>
     </BrowserRouter>
   )
