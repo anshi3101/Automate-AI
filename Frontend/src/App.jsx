@@ -8,6 +8,9 @@ import { setUserData } from './redux/userSlice.js'
 import Agents from './pages/Agents.jsx'
 import CreateAgent from './pages/CreateAgent.jsx'
 import Integration from './pages/integration.jsx'
+import { getAllAgents } from './features/agent.js'
+import { setAgents, setagentsloading } from './redux/agentSlice.js'
+
 
 function App() {
   const dispatch = useDispatch()
@@ -29,8 +32,24 @@ function App() {
     fetch()
   }, [dispatch])
 
+   const fetchAgents = async () => {
+      dispatch(setagentsloading(true))
+      try {
+        const data = await getAllAgents()
+        dispatch(setAgents(data))
+        dispatch(setagentsloading(false))
+        console.log(data)
+      } catch (error) {
+        dispatch(setagentsloading(false))
+        console.log(error)
+      }
+    }
 
-  if (loading) return null // Ya koi simple loader/spinner dikha sakti hain
+    useEffect(()=>{
+    fetchAgents()
+    },[])
+
+  if (loading) return null 
 
   return (
 
